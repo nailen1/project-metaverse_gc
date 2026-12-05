@@ -19,19 +19,37 @@ What changed from the Three.js client:
 
 ## Run
 
-Node.js 20 or newer.
+Node.js 20 or newer. One command starts the Socket.IO server and the Vite client together:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173 twice with two nicknames.
+That runs:
 
-- WASD or arrow keys, Shift to run
-- Fixed diagonal camera
-- Chat at the bottom. A bubble stays for a few seconds
-- Scorecard button shows the three nines
+| Process | Command | Address |
+| --- | --- | --- |
+| Socket.IO server | `npm run dev -w server` | `http://127.0.0.1:3001` (`PORT`, default 3001). `GET /health` |
+| Vite client | `npm run dev -w client` | `http://0.0.0.0:5173` (port 5173). Proxies `/socket.io` to the server |
+
+On this machine, open http://127.0.0.1:5173 twice with two nicknames. The browser only talks to port 5173. Vite forwards the socket to port 3001, so a phone does not open 3001.
+
+Phone on the same Wi-Fi (Safari or Chrome): open `http://<this-machine-lan-ip>:5173`. Vite listens on `0.0.0.0`, so the LAN address works. Example: `http://192.168.0.20:5173`.
+
+- Desktop: WASD or arrow keys, Shift to run. The camera stays on the diagonal unless you are on a touch layout.
+- Phone: left stick to move (push it to the edge to run). Drag the rest of the screen to orbit the angled camera. Two fingers can steer and look at the same time.
+- Chat at the bottom. A bubble stays for a few seconds.
+- Scorecard button shows the three nines.
+
+Run the processes separately if you need to:
+
+```bash
+npm run dev -w server
+npm run dev -w client
+```
+
+Checks and production (one process serves the built client and the socket on port 3001):
 
 ```bash
 npm run typecheck
@@ -39,4 +57,4 @@ npm run build && npm start
 npm run smoke
 ```
 
-`smoke` checks join, move, chat, and leave against the dev server.
+`npm start` sets `NODE_ENV=production`. Open `http://<lan-ip>:3001` on a phone after the build. `smoke` checks join, move, chat, and leave against the dev server on port 3001.

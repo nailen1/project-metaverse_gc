@@ -8,10 +8,25 @@ import type { PlayerState } from "../../../shared/protocol.ts";
 import { pose } from "../pose.ts";
 import { createCourse, type Obstacle } from "./course.ts";
 
-const FORWARD = new THREE.Vector3(-1, 0, -1).normalize();
-const RIGHT = new THREE.Vector3(FORWARD.z, 0, -FORWARD.x);
 const CAM = new THREE.Vector3();
 const LOOK = new THREE.Vector3();
+
+/** Camera offset on the ground plane. Yaw 0 keeps the original diagonal. */
+function cameraOffset(distance: number) {
+  const yaw = pose.camYaw;
+  return {
+    x: distance * Math.cos(yaw) + distance * Math.sin(yaw),
+    z: -distance * Math.sin(yaw) + distance * Math.cos(yaw),
+  };
+}
+
+function moveBasis() {
+  const offset = cameraOffset(1);
+  const len = Math.hypot(offset.x, offset.z) || 1;
+  const fx = -offset.x / len;
+  const fz = -offset.z / len;
+  return { fx, fz, rx: fz, rz: -fx };
+}
 
 const PROPS: Array<{ id: string; position: [number, number, number]; color: string; args: [number, number, number] }> = [
   { id: "bucket", position: [7, 0.8, 16], color: "#f4a261", args: [0.8, 0.7, 0.8] },
@@ -110,8 +125,9 @@ function LocalPlayer({
     if (!rigid) return;
     const wish = keys.current;
     const speed = wish.run ? 9 : 5.5;
-    const vx = (FORWARD.x * wish.z + RIGHT.x * wish.x) * speed;
-    const vz = (FORWARD.z * wish.z + RIGHT.z * wish.x) * speed;
+    const basis = moveBasis();
+    const vx = (basis.fx * wish.z + basis.rx * wish.x) * speed;
+    const vz = (basis.fz * wish.z + basis.rz * wish.x) * speed;
     const moving = Math.hypot(wish.x, wish.z) > 0.05;
     const current = rigid.linvel();
     rigid.setLinvel({ x: vx, y: current.y, z: vz }, true);
@@ -192,10 +208,15 @@ function RemotePlayer({ player, bubble }: { player: PlayerState; bubble: string 
 }
 
 function FollowCamera() {
+  const { size } = useThree();
   useFrame(({ camera }) => {
-    CAM.set(pose.x + 16, 12, pose.z + 16);
+    const portrait = size.width < size.height;
+    const offset = cameraOffset(portrait ? 10 : 16);
+    const height = (portrait ? 8 : 12) + pose.camPitch * (portrait ? 6 : 10);
+    CAM.set(pose.x + offset.x, height, pose.z + offset.z);
     camera.position.lerp(CAM, 0.08);
-    LOOK.set(pose.x, 1.1, pose.z);
+    const lift = portrait ? 0.22 : 0;
+    LOOK.set(pose.x + offset.x * lift, portrait ? 0.4 : 1.1, pose.z + offset.z * lift);
     camera.lookAt(LOOK);
   });
   return null;

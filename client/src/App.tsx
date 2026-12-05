@@ -2,6 +2,7 @@ import { Canvas } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { COURSES, courseInfo, holesFor, type CourseId } from "../../shared/holes.ts";
 import type { ChatPayload, PlayerState } from "../../shared/protocol.ts";
+import { PlayerInput, useCoarsePointer } from "./input/PlayerInput.tsx";
 import { Connection } from "./net/connection.ts";
 import { pose } from "./pose.ts";
 import { bindMove, Scene, type MoveKeys } from "./world/Scene.tsx";
@@ -26,6 +27,7 @@ export function App() {
   const [place, setPlace] = useState("클럽하우스 광장");
   const mapRef = useRef<HTMLCanvasElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
+  const phone = useCoarsePointer();
 
   useEffect(() => {
     bindMove((state) => net.move(state));
@@ -83,34 +85,6 @@ export function App() {
   }, [lines]);
 
   useEffect(() => {
-    const down = new Set<string>();
-    const typing = (event: KeyboardEvent) => {
-      const target = event.target;
-      return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
-    };
-    const onDown = (event: KeyboardEvent) => {
-      if (typing(event)) return;
-      down.add(event.code);
-      apply();
-    };
-    const onUp = (event: KeyboardEvent) => {
-      down.delete(event.code);
-      apply();
-    };
-    const apply = () => {
-      const x = (down.has("KeyD") || down.has("ArrowRight") ? 1 : 0) - (down.has("KeyA") || down.has("ArrowLeft") ? 1 : 0);
-      const z = (down.has("KeyW") || down.has("ArrowUp") ? 1 : 0) - (down.has("KeyS") || down.has("ArrowDown") ? 1 : 0);
-      keys.current = { x, z, run: down.has("ShiftLeft") || down.has("ShiftRight") };
-    };
-    window.addEventListener("keydown", onDown);
-    window.addEventListener("keyup", onUp);
-    return () => {
-      window.removeEventListener("keydown", onDown);
-      window.removeEventListener("keyup", onUp);
-    };
-  }, [keys]);
-
-  useEffect(() => {
     if (!self) return;
     let frame = 0;
     const draw = () => {
@@ -131,7 +105,12 @@ export function App() {
   return (
     <>
       {self ? (
-        <Canvas shadows camera={{ position: [16, 12, 36], fov: 48, near: 0.1, far: 600 }} dpr={[1, 2]}>
+        <Canvas
+          shadows={!phone}
+          dpr={phone ? [1, 1.25] : [1, 1.75]}
+          camera={{ position: [16, 12, 36], fov: phone ? 54 : 48, near: 0.1, far: phone ? 420 : 600 }}
+          gl={{ antialias: !phone, powerPreference: "high-performance", stencil: false }}
+        >
           <Scene self={self} others={others} bubbles={bubbles} keys={keys} />
         </Canvas>
       ) : null}
@@ -160,7 +139,7 @@ export function App() {
       <section id="hud" hidden={self === null}>
         <div>
           <strong id="place">{place}</strong>
-          <p id="hint">WASD 이동 · Shift 달리기 · 고정된 사선 카메라</p>
+          <p id="hint">{phone ? "왼쪽 스틱으로 이동 · 화면을 밀어 카메라" : "WASD 이동 · Shift 달리기 · 사선 카메라"}</p>
         </div>
         <div id="roster-wrap">
           <div id="count">접속 {players.length}</div>
@@ -212,6 +191,7 @@ export function App() {
         <input id="chat-input" name="text" maxLength={120} placeholder="채팅" autoComplete="off" />
       </form>
       <canvas id="minimap" width={180} height={180} ref={mapRef} hidden={self === null} />
+      <PlayerInput keys={keys} active={self !== null} />
     </>
   );
 }
