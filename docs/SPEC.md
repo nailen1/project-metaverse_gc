@@ -23,13 +23,13 @@
 
 Bruno Simon 포트폴리오(bruno-simon.com)의 느낌이다. 장난감 같은 저폴리, 부드러운 음영, 구워 둔 듯한 조명과 부드러운 그림자, 고정된 사선 추적 카메라, 물리로 밀고 넘어뜨리는 상호작용, 통통 튀는 반응, 월드 안의 떠 있는 3D 글자, 짧은 마이크로 애니메이션.
 
-그 사이트의 에셋과 코드는 쓰지 않는다. 모델, 텍스처, 셰이더는 이 프로젝트가 만든 것이다. 클럽 홈페이지의 사진, 로고, 약도 그림도 인게임 텍스처로 쓰지 않는다.
+그 사이트의 에셋과 코드는 쓰지 않는다. 형태와 셰이더는 이 프로젝트가 만든 것이다. 클럽 홈페이지의 로고, 사진, 문구는 회사 자료이므로 충실도를 위해 쓸 수 있다. 런타임에서는 `references/` 를 직접 불러오지 않고, 필요한 것만 최적화해 클라이언트 에셋으로 복사한다.
 
 ## Stack
 
 결정된 클라이언트는 React, TypeScript, React Three Fiber, `@react-three/drei`, `@react-three/rapier`, Vite 이다. 서버는 Socket.IO 를 유지한다. 자세한 이유는 [ADR 0001](adr/0001-react-three-fiber.md), [ADR 0002](adr/0002-socket-io.md), [ADR 0005](adr/0005-visual-style.md).
 
-`main` 에 합쳐진 첫 버전은 아직 React 와 Rapier 가 아니다. Vite + TypeScript + Three.js 로 캡슐 아바타를 걷게 한 도식 코스다. 이후 `feat/` 브랜치에서 결정된 스택으로 옮긴다.
+승인 전 도식 코스는 `feat/prototype-schematic-course` 에 보존되어 있고 `main` 의 확정 내용이 아니다. 이후 클라이언트는 `feat/` 브랜치에서 이 스택으로 만든다.
 
 ## Map accuracy
 
@@ -47,15 +47,15 @@ Bruno Simon 포트폴리오(bruno-simon.com)의 느낌이다. 장난감 같은 �
 - 클럽하우스 외관, 창문, 지붕 형태. 장난감 모델이며 실사 복제가 아님
 - 카트 도로와 그늘집의 정확한 자리
 
-정확도를 올리려면 공식 홀 도면, 측량, 수치 표고가 필요하다. 그 자료를 저장소에 넣을 때는 저작권을 확인하고, 인게임 텍스처로 그대로 싣지 않는다.
+정확도를 올리려면 공식 홀 도면, 측량, 수치 표고가 필요하다. 회사 자료는 보관소에 두고, 앱에 넣을 때는 에셋 폴더로 복사한다.
 
 ## Non-goals
 
 - 실제 스코어 기록, 예약, 회원 로그인
 - 보이스 채팅
 - 골프 공 물리와 샷 시뮬레이션을 v1 완료 조건으로 두지 않음
-- 공식 사이트 사진·홍보 문장·로고를 복제해 저장하거나 앱에 포함
 - Bruno Simon 작품의 에셋·코드 복제
+- 로그인·회원·예약 계정 페이지를 보관하거나 앱에 재현
 - 모바일 조작을 완료 조건으로 두지 않음 (있으면 보너스)
 
 ## Open questions
@@ -69,5 +69,5 @@ Bruno Simon 포트폴리오(bruno-simon.com)의 느낌이다. 장난감 같은 �
 ## References
 
 - 제품 규칙: [`AGENTS.md`](../AGENTS.md)
-- 사실 메모와 빠진 이미지 URL: [`references/purunsol/INDEX.md`](../references/purunsol/INDEX.md)
+- 공식 자료 보관: [`references/purunsol/`](../references/purunsol/INDEX.md). 회사 자료이며 이 프로젝트에서 허가된 사용이다.
 - 공식 사이트: [https://www.purunsol.co.kr/](https://www.purunsol.co.kr/), [https://www.purunsol.co.kr/Mobile/](https://www.purunsol.co.kr/Mobile/)

@@ -6,7 +6,7 @@
 
 - 목표 클라이언트: React, TypeScript, Vite, `@react-three/fiber`, `@react-three/drei`, `@react-three/rapier`. [ADR 0001](docs/adr/0001-react-three-fiber.md).
 - 서버: Node.js, Express, Socket.IO. 메시지 형식은 `shared/protocol.ts`. [ADR 0002](docs/adr/0002-socket-io.md).
-- `main` 의 클라이언트는 아직 Three.js 직접 사용이다. 새 클라이언트 작업은 목표 스택으로 옮기는 쪽에서 한다. 서버를 다른 멀티플레이 프레임워크로 바꾸지 않는다.
+- 승인 전 Three.js 프로토타입은 `feat/prototype-schematic-course` 에만 있다. `main` 으로 다시 넣지 않는다. 새 클라이언트는 목표 스택으로 `feat/` 에서 만든다. 서버를 다른 멀티플레이 프레임워크로 바꾸지 않는다.
 - Node.js 20 이상. npm workspaces (`client`, `server`).
 
 ## Folders
@@ -16,7 +16,8 @@
 | `client/` | 브라우저 앱 |
 | `server/` | Socket.IO 방, 정적 파일(프로덕션) |
 | `shared/` | 프로토콜과 홀·코스 데이터 |
-| `references/purunsol/` | 공식 사이트에서 옮긴 사실 메모. 앱에 넣지 않음 |
+| `references/purunsol/` | 회사 공식 사이트 원문·이미지 보관. 앱은 여기 경로를 직접 import 하지 않음 |
+| `client/` assets | 게임에서 쓰는 로고·사진·문구. `references/` 에서 필요한 것만 최적화해 복사 |
 | `docs/SPEC.md` | 제품 목표, 범위, 열린 질문 |
 | `docs/adr/` | 결정 기록 |
 | `scripts/smoke.mjs` | 소켓 둘의 입장·이동·채팅·퇴장 |
@@ -39,20 +40,22 @@ UI 나 씬을 바꾸면 브라우저에서 입장, 이동, 다른 세션과의 �
 
 [ADR 0003](docs/adr/0003-github-flow.md).
 
+- `main` 은 관례로 보호한다. 확인되고 소유자가 승인한 작업만 들어간다.
 - `main` 에 직접 푸시하지 않는다. force-push 로 `main` 을 다시 쓰지 않는다.
-- 브랜치 접두사: `feat/`, `fix/`, `docs/`, `chore/`. 한 브랜치에 한 목적.
+- 에이전트는 자기 PR 을 머지하지 않는다. 머지는 소유자가 한다.
+- 모든 작업은 `main` 에서 나온 `feat/`, `fix/`, `docs/`, `chore/` 브랜치에서 한다. 한 브랜치에 한 목적.
 - 커밋: `feat:`, `fix:`, `docs:`, `chore:`.
-- PR 은 `main` 대상 하나. 의존이 있으면 스택하고 설명에 적는다.
+- PR 은 하나. 의존이 있으면 스택하고 설명에 적는다. 승인 전에는 `main` 을 베이스로 두되, `main` 을 되돌리는 PR 이 열려 있으면 그 브랜치 위에 쌓아 승인되지 않은 코드를 다시 넣지 않는다.
 - 시크릿, `.env`, 로그인 세션을 커밋하지 않는다.
 
 ## References
 
-`references/purunsol/` 는 내부 사실 메모다. [ADR 0004](docs/adr/0004-reference-material.md).
+`references/purunsol/` 는 유진레저 푸른솔 포천 골프클럽의 공식 자료다. 이 프로젝트에서 허가된 사용이다. [ADR 0004](docs/adr/0004-reference-material.md).
 
-- 사진, 로고, 약도, 페이지 원문을 받지 말고 커밋하지 않는다.
-- 클라이언트 import, 텍스처, UI 이미지로 쓰지 않는다.
-- 맵에 필요한 새 사실은 짧은 문장과 출처 URL 로만 추가한다.
-- 인게임 모델과 글은 여기서 새로 만든다. [ADR 0005](docs/adr/0005-visual-style.md).
+- 공개 페이지의 사진, 로고, 약도, 페이지 원문을 보관한다. 로그인·회원·예약 계정 페이지는 열지 않는다.
+- 로고, 사진, 문구는 클럽하우스, 표지, 텍스처, 안내 패널에 쓸 수 있다.
+- 앱은 `references/` 를 직접 import 하지 않는다. 쓸 파일만 최적화해 클라이언트 에셋 폴더로 복사한다.
+- Bruno Simon 포트폴리오의 에셋과 코드는 가져오지 않는다. [ADR 0005](docs/adr/0005-visual-style.md).
 
 ## When a decision changes
 
