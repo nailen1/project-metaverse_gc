@@ -11,7 +11,7 @@
 ## v1 features
 
 - 입장 시 닉네임
-- 아바타 또는 차량(골프 카트 후보)을 물리로 조작
+- 입장 화면에서 골퍼 또는 골프 카트를 고르고, 클럽하우스 카트 존에서 런타임에 갈아탄다. [ADR 0006](adr/0006-player-modes.md)
 - 실시간 멀티플레이어 동기화 (입장, 퇴장, 이동)
 - 공유 텍스트 채팅
 - 홀마다 3D 표지와 라벨
@@ -27,7 +27,7 @@ Bruno Simon 포트폴리오(bruno-simon.com)의 느낌이다. 장난감 같은 �
 
 ## Stack
 
-결정된 클라이언트는 React, TypeScript, React Three Fiber, `@react-three/drei`, `@react-three/rapier`, Vite 이다. 서버는 Socket.IO 를 유지한다. 자세한 이유는 [ADR 0001](adr/0001-react-three-fiber.md), [ADR 0002](adr/0002-socket-io.md), [ADR 0005](adr/0005-visual-style.md).
+결정된 클라이언트는 React, TypeScript, React Three Fiber, `@react-three/drei`, `@react-three/rapier`, Vite 이다. 서버는 Socket.IO 를 유지한다. 자세한 이유는 [ADR 0001](adr/0001-react-three-fiber.md), [ADR 0002](adr/0002-socket-io.md), [ADR 0005](adr/0005-visual-style.md), [ADR 0006](adr/0006-player-modes.md).
 
 승인 전 도식 코스는 `feat/prototype-schematic-course` 에 보존되어 있고 `main` 의 확정 내용이 아니다. 이후 클라이언트는 `feat/` 브랜치에서 이 스택으로 만든다.
 
@@ -60,7 +60,6 @@ Bruno Simon 포트폴리오(bruno-simon.com)의 느낌이다. 장난감 같은 �
 
 ## Open questions
 
-- 플레이어가 조종하는 것은 골프 카트인가, 작은 캐릭터인가. 스타일 결정은 카트를 기본 후보로 둔다. 확정은 별도 ADR.
 - 보이스 채팅을 넣을 시점과 방식
 - 모바일 지원 범위
 - 배포 대상 (한 프로세스의 Node, 정적 호스팅 + 별도 소켓, 기타)
