@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="62" viewBox="0 0 160 62">
+  <defs>
+    <linearGradient id="linear-gradient" y1="0.5" x2="0.973" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#bece17"/>
+      <stop offset="1" stop-color="#007167"/>
+    </linearGradient>
+  </defs>
+  <g id="그룹_1661" data-name="그룹 1661" transform="translate(-9459 -3750)">
+    <rect id="사각형_802" data-name="사각형 802" width="160" height="62" transform="translate(9459 3750)" fill="#051c18" opacity="0.7"/>
+    <rect id="사각형_803" data-name="사각형 803" width="160" height="3" transform="translate(9459 3809)" fill="url(#linear-gradient)"/>
+  </g>
+</svg>
