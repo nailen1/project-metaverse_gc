@@ -41,10 +41,12 @@ UI 나 씬을 바꾸면 브라우저에서 입장, 이동, 다른 세션과의 �
 [ADR 0003](docs/adr/0003-github-flow.md).
 
 - `main` 은 관례로 보호한다. 확인되고 소유자가 승인한 작업만 들어간다.
-- `main` 에 직접 푸시하지 않는다. force-push 로 `main` 을 다시 쓰지 않는다.
-- 에이전트는 자기 PR 을 머지하지 않는다. 머지는 소유자가 한다.
+- `main` 에 직접 푸시하지 않는다. force-push 로 `main` 을 다시 쓰지 않는다. 에이전트도 푸시하지 않는다.
+- 머지는 squash and merge 만 한다. 머지 커밋과 rebase merge 는 쓰지 않는다. PR 하나 = `main` 위의 커밋 하나이고, PR 제목이 그 커밋 메시지다.
+- 에이전트는 PR 을 머지하지 않는다. 머지 버튼은 소유자만 누른다.
 - 모든 작업은 `main` 에서 나온 `feat/`, `fix/`, `docs/`, `chore/` 브랜치에서 한다. 한 브랜치에 한 목적.
-- 커밋: `feat:`, `fix:`, `docs:`, `chore:`.
+- PR 제목과 커밋은 Conventional Commits 다. 허용 타입은 `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `ci:`, `revert:` 이다. `merge:` 는 쓰지 않는다. 범위는 선택이다.
+- 제목은 `.github/workflows/pr-title.yml` 이 검사한다. 이 검사는 워크플로가 `main` 에 있는 동안 열린 PR 에 적용된다.
 - PR 은 하나. 의존이 있으면 스택하고 설명에 적는다. 승인 전에는 `main` 을 베이스로 두되, `main` 을 되돌리는 PR 이 열려 있으면 그 브랜치 위에 쌓아 승인되지 않은 코드를 다시 넣지 않는다.
 - 시크릿, `.env`, 로그인 세션을 커밋하지 않는다.
 
