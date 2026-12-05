@@ -4,8 +4,9 @@ import { COURSES, courseInfo, holesFor, type CourseId } from "../../shared/holes
 import type { ChatPayload, PlayerState } from "../../shared/protocol.ts";
 import { PlayerInput, useCoarsePointer } from "./input/PlayerInput.tsx";
 import { Connection } from "./net/connection.ts";
-import { pose } from "./pose.ts";
+import { CART_PAD, pose } from "./pose.ts";
 import { bindMove, Scene, type MoveKeys } from "./world/Scene.tsx";
+import type { PlayerMode } from "../../shared/protocol.ts";
 
 interface Line {
   id: string;
@@ -17,7 +18,7 @@ interface Line {
 
 export function App() {
   const net = useMemo(() => new Connection(), []);
-  const keys = useRef<MoveKeys>({ x: 0, z: 0, run: false });
+  const keys = useRef<MoveKeys>({ x: 0, z: 0, run: false, jump: false, interact: false });
   const [self, setSelf] = useState<PlayerState | null>(null);
   const [players, setPlayers] = useState<PlayerState[]>([]);
   const [error, setError] = useState("");
@@ -25,6 +26,7 @@ export function App() {
   const [bubbles, setBubbles] = useState<Record<string, string>>({});
   const [card, setCard] = useState(false);
   const [place, setPlace] = useState("클럽하우스 광장");
+  const [nearCart, setNearCart] = useState(false);
   const mapRef = useRef<HTMLCanvasElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const phone = useCoarsePointer();
@@ -38,6 +40,8 @@ export function App() {
       setPlayers(welcome.players);
       pose.x = welcome.self.x;
       pose.z = welcome.self.z;
+      pose.mode = welcome.self.mode;
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
       push(`${welcome.self.nickname} 님, 광장에 입장했습니다.`, "sys");
     };
     net.onJoin = (player) => {
@@ -91,6 +95,8 @@ export function App() {
       frame = requestAnimationFrame(draw);
       const near = Math.hypot(pose.x, pose.z - 20) < 18 ? "클럽하우스 광장" : "코스";
       setPlace((prev) => (prev === near ? prev : near));
+      const byCart = Math.hypot(pose.x - CART_PAD.x, pose.z - CART_PAD.z) < CART_PAD.radius;
+      setNearCart((prev) => (prev === byCart ? prev : byCart));
       const canvas = mapRef.current;
       const ctx = canvas?.getContext("2d");
       if (!canvas || !ctx) return;
@@ -99,6 +105,12 @@ export function App() {
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
   }, [self, players, net]);
+
+  const setMode = (mode: PlayerMode) => {
+    pose.mode = mode;
+    net.move({ x: pose.x, y: 0, z: pose.z, ry: pose.ry, walking: false, mode });
+    setSelf((current) => (current && current.mode !== mode ? { ...current, mode } : current));
+  };
 
   const others = players.filter((player) => player.id !== self?.id);
 
@@ -111,7 +123,7 @@ export function App() {
           camera={{ position: [16, 12, 36], fov: phone ? 54 : 48, near: 0.1, far: phone ? 420 : 600 }}
           gl={{ antialias: !phone, powerPreference: "high-performance", stencil: false }}
         >
-          <Scene self={self} others={others} bubbles={bubbles} keys={keys} />
+          <Scene self={self} others={others} bubbles={bubbles} keys={keys} onMode={setMode} />
         </Canvas>
       ) : null}
       <form
@@ -128,14 +140,14 @@ export function App() {
       >
         <div>
           <h1>푸른솔 포천</h1>
-          <p>닉네임을 고르고 광장으로 들어갑니다. 공 모양의 플레이어를 밀면 주변 상자가 넘어집니다.</p>
+          <p>닉네임을 고르고, 골퍼로 걷거나 카트를 타고 들어갑니다. 클럽하우스 카트 존에서 E 로 타고 내립니다.</p>
           <label>
             닉네임
             <input id="nick" name="nick" maxLength={16} required autoFocus />
           </label>
           <fieldset>
             <legend>조종</legend>
-            <label><input type="radio" name="mode" value="walk" defaultChecked /> 걷기</label>
+            <label><input type="radio" name="mode" value="walk" defaultChecked /> 골퍼</label>
             <label><input type="radio" name="mode" value="cart" /> 골프 카트</label>
           </fieldset>
           <button type="submit">입장</button>
@@ -145,13 +157,27 @@ export function App() {
       <section id="hud" hidden={self === null}>
         <div>
           <strong id="place">{place}</strong>
-          <p id="hint">{phone ? "왼쪽 스틱으로 이동 · 화면을 밀어 카메라" : "WASD 이동 · Shift 달리기 · 사선 카메라"}</p>
+          <p id="hint">
+            {phone
+              ? "왼쪽 스틱 이동 · 화면을 밀어 카메라"
+              : self?.mode === "cart"
+                ? "W/S 가속 · A/D 조향 · Space 점프 · 카트 존에서 E"
+                : "WASD 이동 · Shift 달리기 · Space 점프 · 카트 존에서 E"}
+          </p>
+          <button
+            id="mode-button"
+            type="button"
+            hidden={!nearCart}
+            onClick={() => setMode(self?.mode === "cart" ? "walk" : "cart")}
+          >
+            {self?.mode === "cart" ? "카트에서 내리기" : "카트 타기"}
+          </button>
         </div>
         <div id="roster-wrap">
           <div id="count">접속 {players.length}</div>
           <ul id="roster">
             {players.map((player) => (
-              <li key={player.id}>
+              <li key={player.id} data-mode={player.mode}>
                 <span className="swatch" style={{ background: player.color }} />
                 {player.nickname}
               </li>

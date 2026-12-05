@@ -30,6 +30,8 @@ export interface MovePayload {
   z: number;
   ry: number;
   walking: boolean;
+  /** Present when the player changes between walking and driving. */
+  mode?: PlayerMode;
 }
 
 export interface ChatPayload {

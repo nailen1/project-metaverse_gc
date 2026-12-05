@@ -1,5 +1,5 @@
 import { io, type Socket } from "socket.io-client";
-import type { ChatPayload, PlayerState, Welcome } from "../../../shared/protocol.ts";
+import type { ChatPayload, MovePayload, PlayerState, Welcome } from "../../../shared/protocol.ts";
 
 export class Connection {
   readonly socket: Socket;
@@ -52,7 +52,7 @@ export class Connection {
     else this.socket.once("connect", send);
   }
 
-  move(state: Pick<PlayerState, "x" | "y" | "z" | "ry" | "walking">): void {
+  move(state: MovePayload): void {
     this.socket.emit("move", state);
   }
 

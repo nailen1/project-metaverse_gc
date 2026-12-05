@@ -20,9 +20,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-#root {
-  position: relative;
-}
+#root { position: relative; }
 
 #root > canvas:not(#minimap) {
   display: block;
@@ -89,12 +87,16 @@ input, textarea {
   cursor: pointer;
 }
 
-#card-button {
+#card-button, #mode-button {
   position: absolute;
   z-index: 4;
   top: 16px;
   right: 16px;
   padding: 10px 14px;
+}
+
+#mode-button {
+  top: 64px;
 }
 
 #minimap {
@@ -211,6 +213,7 @@ input, textarea {
 #chat-form[hidden],
 #minimap[hidden],
 #card-button[hidden],
+#mode-button[hidden],
 #touch-ui[hidden],
 .chat-bubble[hidden] {
   display: none !important;
@@ -306,11 +309,12 @@ input, textarea {
     padding: 8px 10px;
   }
   #hint { display: none; }
-  #card-button {
+  #card-button, #mode-button {
     top: max(10px, env(safe-area-inset-top));
     right: max(10px, env(safe-area-inset-right));
     padding: 8px 12px;
   }
+  #mode-button { top: calc(52px + env(safe-area-inset-top)); }
   #chat-form {
     left: max(10px, env(safe-area-inset-left));
     right: max(10px, env(safe-area-inset-right));

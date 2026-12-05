@@ -106,6 +106,7 @@ io.on("connection", (socket) => {
     player.z = clamp(payload.z, -400, 400);
     player.ry = clamp(payload.ry, -Math.PI * 4, Math.PI * 4);
     player.walking = Boolean(payload.walking);
+    if (payload.mode === "walk" || payload.mode === "cart") player.mode = payload.mode;
     socket.to(ROOM).emit("player:move", {
       id: player.id,
       x: player.x,
@@ -113,6 +114,7 @@ io.on("connection", (socket) => {
       z: player.z,
       ry: player.ry,
       walking: player.walking,
+      mode: player.mode,
     });
   });
 
