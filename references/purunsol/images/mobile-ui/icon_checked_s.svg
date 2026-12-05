@@ -1,0 +1,22 @@
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="6.35mm" height="6.35mm" viewBox="0 0 18 18">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #007167;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #fff;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </defs>
+  <g id="그룹_1324" data-name="그룹 1324">
+    <circle id="타원_755" data-name="타원 755" class="cls-1" cx="9" cy="9" r="9"/>
+    <g id="Check">
+      <path id="패스_871" data-name="패스 871" class="cls-2" d="M4.21,10.22l2.66,2.65L13.5,6.24"/>
+    </g>
+  </g>
+</svg>

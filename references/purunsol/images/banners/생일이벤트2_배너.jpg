@@ -1,0 +1,629 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+
+    <meta name="title" content="푸른솔GC 포천" />
+    <meta name="subject" content="푸른솔GC 포천" />
+    <meta name="keywords" content="푸른솔골프장, 포천GC" />
+    <meta name="description" content="푸른솔GC 포천" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="푸른솔GC 포천" />
+    <meta property="og:url" content="https://www.purunsol.co.kr/Main" />
+    <meta property="og:description" content="푸른솔GC 포천" />
+    <meta property="og:image" content="https://www.purunsol.co.kr/img/webPocheon/main-logo.png" />
+    <meta property="og:site_name" content="푸른솔GC 포천" />
+
+    <title>푸른솔GC 포천에 오신 것을 환영합니다.</title>
+    <script src="//code.jquery.com/jquery.min.js"></script>
+    <style>
+        a, label, select, li:active, input[type=button], input[type=checkbox], input[type=radio] {
+            cursor: pointer;
+        }
+    </style>
+    <link rel="shortcut icon" href="/img/favicon.ico">
+    <link rel="stylesheet" href="/css/common.css" type="text/css">
+
+    <link rel="stylesheet" href="/css/webPocheon.css?v=3.1" type="text/css">
+    <link rel="stylesheet" href="/css/pagesPocheon.css" type="text/css">
+    <link rel="stylesheet" href="/css/pages.css?v=20261206" type="text/css">
+    <link rel="stylesheet" href="/css/swiper.css" type="text/css">
+    <link rel="stylesheet" href="/css/jquery.mCustomScrollbar.css" type="text/css">
+    <link rel="stylesheet" href="/js/jquery.ui/jquery-ui-1.12.1.min.css" type="text/css">
+    <link href="/plugin/jalert/JQueryAlert.css" rel="stylesheet" />
+    
+
+
+    <script src="/js/jquery.js"></script>
+    <script src="/js/jquery.mousewheel.min.js"></script>
+    <script src="/js/jquery.mCustomScrollbar.js"></script>
+    <script src="/js/swiper.js"></script>
+    <script src="/js/util/com/common.js?v=1"></script>
+    <script src="/js/util/mobile-detect.min.js"></script>
+    <script src="/js/jquery.ui/jquery-ui-1.12.1.min.js"></script>
+    <script src="/js/slick.js"></script>
+    
+    <script src="/js/util/main/popup.js"></script>
+
+</head>
+<body>
+    <div id="wrap">
+        <!-- MAIN LEFT -->
+        
+<div class="main-left">
+    <div>
+        <a href="/Main">
+            <img src="/img/webPocheon/main-logo.png" alt="푸른솔GC포천"></a>
+    </div>
+    <ul class="lnb">
+        <li><a href="/Booking/GolfCalendar.aspx">예약서비스</a>
+            <ul>
+                <li><a href="/Booking/GolfCalendar.aspx"><span>예약하기</span></a></li>
+                <li><a href="/Booking/ReservedList.aspx"><span>예약조회</span></a></li>
+                <!--/Booking/PackageInfo.aspx-->
+                
+				<!--<li><a href="javascript:void(0)" onclick="alert('코로나 19 및 사회적 거리두기 등 사회적 이슈로 인하여,\n2022년 단체운영을 모집하지 않게 되었습니다.\n양해부탁 드립니다.감사합니다.');"><span>단체예약신청</span></a></li>-->
+                
+                
+                <li><a href="/Guide/MobileAppInfo.aspx"><span>모바일예약안내</span></a></li>
+                <li><a href="/Booking/GroupAdd.aspx"><span>연단체신청</span></a></li>   
+            </ul>
+        </li>
+        <li><a href="/Booking/JoinCalendarNew.aspx">라운드조인</a>
+        </li>
+        <li><a href="/Board/List.aspx?cfgid=notice">회원라운지</a>
+            <ul>
+                <li class="snb21"><a href="/Board/List.aspx?cfgid=notice"><span>공지사항</span></a></li>
+                <li class="snb22"><a href="/Board/EventList.aspx?cfgid=event"><span>이벤트</span></a></li>
+                
+                
+            </ul>
+        </li>
+        <li><a href="/Guide/UseInfo.aspx">운영안내</a>
+            <ul>
+                <li class="snb31"><a href="/Guide/UseInfo.aspx"><span>이용안내</span></a></li>
+                <li class="snb32"><a href="/Guide/ChargeInfo.aspx"><span>이용요금</span></a></li>
+                <li class="snb33"><a href="/Guide/ReservationInfo.aspx"><span>예약안내</span></a></li>
+                <li class="snb35"><a href="/Guide/PenaltyInfo.aspx"><span>위약규정</span></a></li>
+                <li class="snb36"><a href="/Guide/VipInfo.aspx"><span>우수회원제도안내</span></a></li>
+                <li class="snb36"><a href="/Policy/Privacy.aspx"><span>개인정보보호관리</span></a></li>
+                
+            </ul>
+        </li>
+        <li><a href="/Course/Info.aspx">코스소개</a>
+            <ul>
+                <li class="snb41"><a href="/Course/Info.aspx"><span>코스개요</span></a></li>
+                <li class="snb42"><a href="/Course/Guide.aspx"><span>홀별공략</span></a></li>
+            </ul>
+        </li>
+        <li><a href="/Member/Mileage.aspx">마이페이지</a>
+            <ul>
+                <li class="snb51"><a href="/Member/Edit.aspx"><span>정보수정</span></a></li>
+                <li class="snb51"><a href="/Member/pwd/Change.aspx"><span>비밀번호변경</span></a></li>
+                <li class="snb51"><a href="/Member/Withdrawal.aspx"><span>회원탈퇴</span></a></li>
+                
+                
+                
+                <li class="snb52"><a href="/Member/Coupon.aspx"><span>쿠폰함</span></a></li>
+                <li class="snb52"><a href="/Member/Mileage.aspx"><span>마일리지</span></a></li>
+                <li class="snb52"><a href="/Member/TeamList.aspx"><span>연단체 신청내역</span></a></li>        
+                <li class="snb52"><a href="/Member/TeamBookList.aspx"><span>연단체 조편성</span></a></li>             
+            </ul>
+        </li>
+        <li><a href="/Club/Info.aspx">클럽소개</a>
+            <ul>
+                <li class="snb61"><a href="/Club/Info.aspx"><span>클럽개요</span></a></li>
+                <li class="snb62"><a href="/Club/Greeting.aspx"><span>인사말</span></a></li>
+                <li class="snb64"><a href="/Club/Facility.aspx"><span>시설소개</span></a></li>
+                <li class="snb65"><a href="/Club/Location.aspx"><span>오시는길</span></a></li>
+                <li class="snb65"><a href="/Club/Contact.aspx"><span>주요연락처</span></a></li>
+            </ul>
+        </li>
+        <li><a href="https://audit-eugenes.co.kr/" target="_blank">사이버 감사실</a></li>
+        <li><a href="https://weather.naver.com/today/LSGF0184" target="_blank">날씨정보</a></li>
+    </ul>
+
+    <div class="login_wrap">
+        
+        <ul class="loginCheckm">
+			<li>
+				<input name="logincheck" id="loginID" type="radio" style="border: 0;" value="Y" class="ck_agree" checked="checked">
+				<label for="agree1_1">ID 로그인</label>
+			</li>
+			<li>
+				<input name="logincheck" id="loginHp" type="radio" style="border: 0;" value="N" class="ck_agreeN">
+				<label for="agree1_2">휴대폰 로그인</label>
+			</li>
+		</ul>
+        <div class="login_area">
+            <div class="login_input">
+                <input type="text" id="id" style="ime-mode: disabled;" maxlength="15" placeholder="아이디" autocomplete="off" />
+                <input type="password" id="password" style="ime-mode: disabled;" maxlength="20" placeholder="비밀번호" autocomplete="off" />
+            </div>
+            <a id="leftLoginBtn" class="login_btn">로그인</a>
+        </div>
+        <div class="member_area">
+            <a href="/Member/JoinStep.aspx">회원가입</a>
+            <a href="/Member/FindId.aspx">아이디/비밀번호 찾기</a>
+        </div>
+        <p class="login_desc"></p>
+        
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $('.sub__contant').find('.location').remove();
+
+        var c = "/main/default.aspx";
+        $('.lnb > li').each(function () {
+            var lnb = $(this);
+            var depth1 = lnb.find('a').eq(0).text();
+
+            lnb.find('li').each(function () {
+                var href = $(this).find('a').attr('href').toLowerCase();
+                var depth2 = $(this).text();
+
+                if (href === c) {
+                    var location = "홈 > " + depth1 + " > " + depth2;
+                    // 요청에의한 주석처리.
+                    // $('.sub__contant').find('.location').text(location);
+                    $('.subContantAera').prev('h1').text(depth2);
+                    return false;
+                }
+            })
+        });
+
+        $("#leftLoginBtn").on("click", function () { login(); })
+        $("#id").keypress(function (e) {
+            if (e.keyCode == 13) $("#leftLoginBtn").click();
+        });
+        $("#password").keypress(function (e) {
+            if (e.keyCode == 13) $("#leftLoginBtn").click();
+        });
+        $("#id").blur(function () {
+            $(this).val($(this).val().replace(/[^a-zA-Z0-9ㄱ-ㅎ|ㅏ-ㅣ|가-힣]/gi, ""));
+            $(this).val($(this).val().toLowerCase());
+        }).keypress(function () {
+            return deleteSpaceSpecialKey(event);
+        });
+
+        $("input:radio[name=logincheck]").on("click", function () {
+
+            if ($('input:radio[id="loginID"]').is(":checked")) {
+
+                $("#id").attr("placeholder", "아이디");
+
+            } else {
+                $("#id").attr("placeholder", "휴대폰");
+            }
+
+
+        })
+
+    });
+
+    function login() {
+
+        var logintype = "";
+
+
+        if ($('input:radio[id="loginID"]').is(":checked")) {
+
+            logintype = "id";
+
+        } else {
+            logintype = "hp";
+        }
+
+
+        if ($("#id").val() == "") {
+            $("#id").focus();
+        } else if ($("#password").val() == "") {
+            $("#password").focus();
+        } else {
+            $.ajax({
+                type: "POST",
+                url: "/_AJAX/member/services.asmx/Login",
+                data: JSON.stringify({ 'p_id': $("#id").val(), 'p_pwd': $("#password").val(), 'logintype': logintype }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+
+                    if (response != null && response.d != null) {
+                        var data = response.d;
+                        data = $.parseJSON(data);
+
+                        if (data.code === 0) {
+                            setTimeout(ShowDialog(vPageProcessLayer), 500);
+                            location.reload();
+                        } else if (data.code === 99) {
+                            alert("휴면회원 계정 입니다. 항목 마이페이지 -> 휴면해제 전환 후 \n사용 부탁드립니다.")
+
+                            location.href = '/Member/Dormancy.aspx';
+                        } else {
+                            $(".login_desc").text(data.msg);
+                            $("#id").val("");
+                            $("#password").val("");
+                        }
+                    } else {
+                        alert('데이터를 불러오지 못했습니다.');
+                    }
+                },
+                error: function (request, status, error) {
+                    alert(request.responseText + " : " + status + " : " + error);
+                }
+            });
+        }
+    }
+</script>
+        <!-- //MAIN LEFT -->
+
+        
+    <div id="PopupLayer242" style="display:none; position:absolute; z-index:10000; width:280px; height:463px; top:0px; left:1570px; overflow:hidden; background-color:#fff; border:5px solid #3571B5;">
+                                                <div style="width:100%; height:434px; overflow:auto; background-color:#3571B5;">
+                                                    <img src="/_Data/_Popup/261118pp_pop.jpg" border="0" onclick="location.replace('/Board/View.aspx?cfgid=notice&postidx=1603&page=1')" style="cursor:pointer;" />
+                                                </div>
+                                                <div style="height:25px; background:#3571B5; padding-top:5px;">
+                                                    <span style="float:left; color:#fff; font-size:13px;">
+                                                        <input type="checkbox" id="HidePopupLayerCheck242" onclick="HidePopupLayer(1, 'PopupLayer242');" style="vertical-align:-3px; cursor:pointer;" /> <label for="HidePopupLayerCheck242" style="cursor:pointer;  color:#fff;">오늘 하루 그만 보기</label>
+                                                    </span>
+                                                    <span style="float:right; padding-right:3px; line-height:0px;">
+                                                        <input type="button" id="HidePopupLayerButton242" onclick="HidePopupLayer(2, 'PopupLayer242');" value="닫기" style="color:#3571B5; font-size:12px; font-weight:bold; border:0px; border-radius:3px; background:#fff; cursor:pointer;" />
+                                                    </span>
+                                                </div>
+                                            </div>
+<script>
+$(function () {
+if (GetCookie('PopupLayer242') == '') { $('#PopupLayer242').show(); $('#PopupLayer242').draggable(); } 
+});
+</script>
+
+    <!-- MAIN slogan -->
+    
+    <style>
+        .topSlide{height:60px; text-align: center; position:relative; width: 100%; overflow: hidden;}
+        .topSlide ul{height:calc(100% * 4); animation:slide 12s infinite;} /*1개당 4초씩적용*/
+        .topSlide ul li{
+            display: block;
+            color: #fff;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: 33px;
+            text-align: center;
+            line-height: 60px;
+            font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif;
+        }
+        @keyframes slide {
+          0% {margin-top:0;}
+          25% {margin-top:0px;}
+          50% {margin-top:-60px;}
+          75% {margin-top:-60px;}
+          100% {margin-top:0;}
+        }
+    
+    </style>
+     <div class="main__center-choice" style="width:1260px;">
+        <div class="main__center-slogan">
+            <!-- <p>
+                푸른솔GC 포천
+            </p> -->
+            <div class="topSlide">
+                <ul>
+                    <li>오시는 길이 정말 빨라졌습니다.</li>
+                    <li>잠실역에서 50분이면 오실 수 있습니다.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="main_center_con">
+            <!-- <div class="swiper-button-prev wv" tabindex="0" role="button" aria-label="Previous slide"></div>
+            <div class="swiper-button-next wv" tabindex="0" role="button" aria-label="Next slide"></div> -->
+            <div class="main_visual">                
+                <div class="swiper-button-prev wv" tabindex="0" role="button" aria-label="Previous slide"></div>
+                <div class="swiper-button-next wv" tabindex="0" role="button" aria-label="Next slide"></div>
+                <div class="swiper-container">
+                    <div class="swiper-wrapper">
+                        
+                        <div class="swiper-slide">
+                            <a href="/Board/View.aspx?cfgid=notice&amp;postidx=1526&amp;page=1">
+                                <img src="https://www.purunsol.co.kr//_Data/_Banner/260730prsb.jpg" alt="선불권 판매" /></a>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a href="/Board/View.aspx?cfgid=notice&amp;postidx=1601&amp;page=1">
+                                <img src="https://www.purunsol.co.kr//_Data/_Banner/261105pls_th_.jpg" alt="10월 커피쿠폰" /></a>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a href="/Board/View.aspx?cfgid=notice&amp;postidx=1603&amp;page=1">
+                                <img src="https://www.purunsol.co.kr//_Data/_Banner/261118pp_bn.jpg" alt="3인라운드하세요" /></a>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a href="/Board/View.aspx?cfgid=notice&amp;postidx=1612&amp;page=1">
+                                <img src="https://www.purunsol.co.kr//_Data/_Banner/261202pls_th_.jpg" alt="11월 커피쿠폰" /></a>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a href="/Board/EventView.aspx?cfgid=event&amp;postidx=1449&amp;page=1&amp;prg=1">
+                                <img src="https://www.purunsol.co.kr//_Data/_Banner/260210prs_bn.jpg" alt="조인예약" /></a>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a href="/Board/View.aspx?cfgid=notice&amp;postidx=1433&amp;page=1">
+                                <img src="https://www.purunsol.co.kr//_Data/_Banner/260224pc_th.jpg" alt="리무진카트" /></a>
+                        </div>
+                        
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+                <script>
+        			var swiper = new Swiper('.main_visual .swiper-container', {
+					loop: true,
+					effect: 'fade',
+					autoplay: {
+						delay: 4000,
+					},
+					pagination: {
+						el: '.main_visual .swiper-pagination',
+						clickable: true
+					},
+                    navigation: {
+                        nextEl: '.main_center_con .swiper-button-next',
+                        prevEl: '.main_center_con .swiper-button-prev',
+                    },
+				});
+                </script>
+            </div>
+            <div class="main_quick">
+                <ul>
+                    <li>
+                        <a href="/Booking/GolfCalendar.aspx">
+                            <p class="tit">예약하기</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Booking/ReservedList.aspx">
+                            <p class="tit">예약확인</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Booking/JoinCalendarNew.aspx">
+                            <p class="tit">라운드조인</p>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+              <!--골프장 오시는 길-->
+            <div style="width:290px; height:360px;margin-left:20px;">
+            <a href="/Board/EventView.aspx?cfgid=event&postidx=736&page=1&prg=1" target="_blank">
+            <img src="/img/260812pop.jpg" style="border-top-right-radius:25px; border-bottom-left-radius:25px;">
+            </a>
+            </div>
+        </div>
+    </div>
+    <!-- //MAIN slogan -->
+
+        <!-- MAIN CENTER -->
+
+        <div class="main-center">
+
+            
+            <div class="main_top_vis clear">
+                <div class="swiper-container">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="background_img" style="background-image: url(/img/webPocheon/main_bg_01.jpg);"></div>
+                        </div>
+                        <!--<div class="swiper-slide">
+                            <div class="background_img" style="background-image: url(/img/webPocheon/main_bg_02.jpg);"></div>
+                        </div>-->
+                        <div class="swiper-slide">
+                            <div class="background_img" style="background-image: url(/img/webPocheon/main_bg_03.jpg);"></div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="background_img" style="background-image: url(/img/webPocheon/main_bg_04.jpg?v=2);"></div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="background_img" style="background-image: url(/img/webPocheon/main_bg_05.jpg);"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Initialize Swiper -->
+                <script>
+                    var swiper = new Swiper('.main_top_vis .swiper-container', {
+                        loop: true,
+                        effect: 'fade',
+                        autoplay: {
+                            delay: 6000,
+                        },
+                        speed: 1000,
+                        paginationClickable: false,
+                        //autoplay: 1000,
+                        fadeEffect: {
+                            crossFade: true
+                        },
+                    });
+                </script>
+            </div>
+            
+        </div>
+        <!-- //MAIN CENTER -->
+
+        
+
+        <!-- FOOTER -->
+        <div id="footer">
+            <div class="footer-right">
+                <ul class="link">
+                    <li><a href="/Policy/Service.aspx">이용약관</a></li>
+                    
+                    <li><a href="/Policy/Privacy.aspx" style="color: #fff;">개인정보처리방침</a></li>
+                    <li><a href="/Policy/Ethics.aspx">윤리헌장</a></li>
+                    <li><a href="/Policy/Email.aspx">이메일수집거부</a></li>
+                    <li>
+                        <div class="family_site">
+                            <button type="button">Family Site </button>
+                            <ul>
+                                <li><a href="https://eugenes.co.kr" target="_blank">유진그룹</a></li>
+                                <li><a href="https://eugenecorp.co.kr" target="_blank">유진기업</a></li>
+                                <li><a href="https://tongyanginc.co.kr" target="_blank">동양</a></li>
+                                <li><a href="https://www.ace-hardware.co.kr" target="_blank">에이스하드웨어</a></li>
+                                <li><a href="http://www.hanilsf.co.kr" target="_blank">유진한일합섬</a></li>
+                                <li><a href="https://www.eugenefn.com" target="_blank">유진투자증권</a></li>
+                                <li><a href="http://fund.eugenefn.com" target="_blank">유진자산운용</a></li>
+                                <li><a href="https://www.eugenefutures.com" target="_blank">유진투자선물</a></li>
+                                <li><a href="https://www.eugenepe.co.kr" target="_blank" style="letter-spacing: -1.5px;">유진프라이빗에쿼티</a></li>
+                                <li><a href="https://www.ytn.co.kr" target="_blank">YTN</a></li>
+                                <li><a href="https://radio.ytn.co.kr" target="_blank">YTN 라디오</a></li>
+                                <li><a href="https://dmb.ytn.co.kr" target="_blank">YTN dmb</a></li>
+                                <li><a href="https://www.seoultower.co.kr" target="_blank">남산서울타워</a></li>
+                                <li><a href="http://eugenelogistics.co.kr" target="_blank">유진로지스틱스</a></li>
+                                <li><a href="https://www.eugenesonic.co.kr" target="_blank">유진소닉</a></li>
+                                <li><a href="https://www.txr.kr" target="_blank">TXR로보틱스</a></li>
+                                <li><a href="https://www.purunsolgc.co.kr/Main" target="_blank">푸른솔GC장성</a></li>
+                                <li><a href="http://www.eugeneits.com" target="_blank">유진IT서비스</a></li>
+                                <li><a href="https://eugenem.co.kr" target="_blank">유진엠</a></li>
+                                <li><a href="https://news.eugenes.co.kr" target="_blank">유진에버</a></li>
+                                <li><a href="https://www.eugenefn.com/cpkr/ehrd/ehrd100r.do" target="_blank">유진인재개발원</a></li>
+                                <li><a href="https://eugenes.kr" target="_blank">유진어린이집</a></li>
+                                <li><a href="https://andangfoundation.org" target="_blank">안당학술장학재단</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <hr>
+            <div class="footer-center">
+                <div class="footarea">
+                    <strong style="padding-right: 8px;">유진레저 주식회사</strong>(11166) 경기도 포천시 가산면 금우로 276 | 대표이사 : 조일구 | Tel: (031)850-3000 | Fax: (031)850-3090<br>
+                    사업자등록번호 : 101-86-53110 | 통신판매신고번호 : 제2014-경기포천-0153호<br>
+                    Copyright(c)Purunsol Golf Club. All Right Reserved
+                </div>
+            </div>
+        </div>
+        <!--// FOOTER -->
+
+    </div>
+
+    <div id="PageProcessLayer" style="display: none;">
+        <div style="width: 270px; height: 63px; padding-top: 15px; line-height: 25px; filter: alpha(opacity=30); opacity: 0.3; -moz-opacity: 0.3">
+            <span>
+                <img src="/img/etc/spinner.gif" style="padding-top: 9px;" border="0" /></span>
+            <span style="float: right;">현재 처리 중 입니다.<br />
+                잠시만 기다려주시기 바랍니다.</span>
+        </div>
+    </div>
+
+    <!-- alert 팝업 -->
+    <div class="popup s400 alert_popup" draggable="true">
+        <div class="pop_container">
+            <div class="alert_txt">
+                <div class="subject"></div>
+                <div class="txt_dialog message"></div>
+            </div>
+            <div class="alert_btn" style="display: flex;">
+                <a href="#" class="modal_alert_confirm">확인</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- confirm 팝업 -->
+    <div class="popup s400 confirm_popup" draggable="true">
+        <div class="pop_container">
+            <div class="alert_txt">
+                <div class="subject"></div>
+                <div class="txt_dialog message"></div>
+            </div>
+            <div class="alert_btn" style="display: flex;">
+                <a href="#" class="modal_alert_confirm">예</a>
+                <a href="#" class="modal_alert_close">아니오</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/plugin/jalert/JQueryAlert.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"de9f4891b32a4c7ba3c624fc918787fa","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65601b22800c58b',t:'MTc5NjUwNDcwMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65601b22800c58b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>
+
+    var vMobileDetect = null;
+    var vPageProcessLayer = null;
+
+    vMobileDetect = new MobileDetect(window.navigator.userAgent);
+
+    if (vMobileDetect.mobile()) {
+        location.replace("/Mobile/");
+    }
+    else {
+
+        $(document).ready(function () {
+
+            $(".main-left .lnb >li").mouseenter(function () {
+                $(this).find(">ul").stop().fadeIn(640);
+            }).mouseleave(function () {
+                $(this).find(">ul").stop().hide();
+            });
+
+            $(".main__right-btn").click(function () {
+                $(".main-right_area").addClass("on");
+                $(this).addClass("on");
+            });
+
+            $(".main-right_area .con_list .btn_close_top >a").click(function () {
+                $(".main__right-btn").removeClass("on");
+                $(".main-right_area").removeClass("on");
+            });
+
+            /*메인페이지*/
+            $(".main__center-select .m_dep_tit").click(function () {
+
+                console.log($(this));
+
+                if ($(this).parent().find(">.smenu").is(":visible")) {
+                    $(this).parent().find(">.smenu").stop().fadeOut(200);
+                } else {
+                    $(this).parent().siblings().find(">.smenu").stop().fadeOut(200);
+                    $(this).parent().find(">.smenu").stop().fadeIn(200);
+                }
+            });
+
+            /*메인페이지*/
+            $(".main__center-select .smenu >li >a").click(function () {
+                $(this).parents(".m_dep_box").find(".vis_dep").attr('data-sel', $(this).data('val')).html($(this).text());
+                $(this).parents(".smenu").toggle(200);
+            });
+
+            $(".family_site >button").click(function () {
+                $(".family_site >ul").toggle();
+            });
+
+            /*서브페이지*/
+
+            $(".sub__contant").mCustomScrollbar({
+                axis: "y",
+                theme: "minimal-dark"
+            });
+
+            /*
+            (function ($) {
+                $(window).on("load", function () {
+                    $(".sub__contant").mCustomScrollbar({
+                        axis: "y",
+                        theme: "minimal-dark"
+                    })
+                });
+            })(jQuery);
+            */
+
+            $(".location").remove();
+
+        });
+    }
+</script>
+</html>

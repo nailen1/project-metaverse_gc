@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+  <g id="그룹_518" data-name="그룹 518" transform="translate(-1544 -686)">
+    <g id="타원_31" data-name="타원 31" transform="translate(1544 686)" fill="#fff" stroke="#cbd0d3" stroke-width="1">
+      <circle cx="26" cy="26" r="26" stroke="none"/>
+      <circle cx="26" cy="26" r="25.5" fill="none"/>
+    </g>
+    <g id="arrow" transform="translate(1565.229 703.217)">
+      <path id="arrow-2" data-name="arrow" d="M9.5,11.4a1.725,1.725,0,0,1-1.33-.57L.57,3.23A1.837,1.837,0,0,1,.57.57a1.837,1.837,0,0,1,2.66,0L9.5,6.84,15.77.57a1.837,1.837,0,0,1,2.66,0,1.837,1.837,0,0,1,0,2.66l-7.6,7.6A1.725,1.725,0,0,1,9.5,11.4Z" transform="translate(0 19) rotate(-90)" fill="#202124"/>
+    </g>
+  </g>
+</svg>

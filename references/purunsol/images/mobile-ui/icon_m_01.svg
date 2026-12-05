@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <g id="그룹_1664" data-name="그룹 1664" transform="translate(-14029 -2235.273)">
+    <circle id="타원_10" data-name="타원 10" cx="30" cy="30" r="30" transform="translate(14029 2235.273)" fill="#007167" opacity="0.8"/>
+    <g id="그룹_1662" data-name="그룹 1662" transform="translate(13862.178 2005.943)">
+      <path id="패스_6828" data-name="패스 6828" d="M207.418,246.589v-2.295A2.3,2.3,0,0,0,205.123,242H188.295A2.3,2.3,0,0,0,186,244.295v2.295" fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="1"/>
+      <path id="패스_6829" data-name="패스 6829" d="M186,248v24.477h21.418V248Z" transform="translate(0 -1.41)" fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="1"/>
+      <path id="패스_6830" data-name="패스 6830" d="M186,280v3.825a2.3,2.3,0,0,0,2.295,2.295h16.828a2.3,2.3,0,0,0,2.295-2.295V280" transform="translate(0 -8.933)" fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="1"/>
+      <line id="선_97" data-name="선 97" x2="4.284" transform="translate(194.567 244.57)" fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="1"/>
+      <line id="선_98" data-name="선 98" x2="5.997" transform="translate(193.71 274.555)" fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

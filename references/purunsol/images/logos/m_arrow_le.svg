@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="52" height="52" viewBox="0 0 52 52">
+  <defs>
+    <clipPath id="clip-path">
+      <rect width="12" height="19" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="그룹_517" data-name="그룹 517" transform="translate(-1453 -656)">
+    <g id="타원_32" data-name="타원 32" transform="translate(1453 656)" fill="#fff" stroke="#cbd0d3" stroke-width="1">
+      <circle cx="26" cy="26" r="26" stroke="none"/>
+      <circle cx="26" cy="26" r="25.5" fill="none"/>
+    </g>
+    <g id="arrow_back" data-name="arrow back" transform="translate(1473 673.217)" opacity="0.3" clip-path="url(#clip-path)">
+      <path id="arrow_back-2" data-name="arrow back" d="M9.5,11.4a1.725,1.725,0,0,1-1.33-.57L.57,3.23A1.837,1.837,0,0,1,.57.57a1.837,1.837,0,0,1,2.66,0L9.5,6.84,15.77.57a1.837,1.837,0,0,1,2.66,0,1.837,1.837,0,0,1,0,2.66l-7.6,7.6A1.725,1.725,0,0,1,9.5,11.4Z" transform="translate(11.4 0) rotate(90)" fill="#202124"/>
+    </g>
+  </g>
+</svg>
