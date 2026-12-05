@@ -5,10 +5,13 @@ export const ROOM = "purunsol";
 export const MAX_NICKNAME = 16;
 export const MAX_CHAT = 120;
 
+export type PlayerMode = "walk" | "cart";
+
 export interface PlayerState {
   id: string;
   nickname: string;
   color: string;
+  mode: PlayerMode;
   x: number;
   y: number;
   z: number;
@@ -27,6 +30,8 @@ export interface MovePayload {
   z: number;
   ry: number;
   walking: boolean;
+  /** Present when the player changes between walking and driving. */
+  mode?: PlayerMode;
 }
 
 export interface ChatPayload {
@@ -40,6 +45,10 @@ export interface ChatPayload {
 
 export interface JoinError {
   message: string;
+}
+
+export function cleanMode(raw: unknown): PlayerMode {
+  return raw === "cart" ? "cart" : "walk";
 }
 
 export function cleanNickname(raw: unknown): string | null {

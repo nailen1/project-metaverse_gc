@@ -7,6 +7,7 @@ import { assertScorecard } from "../../shared/holes.ts";
 import {
   ROOM,
   cleanChat,
+  cleanMode,
   cleanNickname,
   type ChatPayload,
   type MovePayload,
@@ -66,7 +67,7 @@ if (process.env.NODE_ENV === "production") {
 }
 
 io.on("connection", (socket) => {
-  socket.on("join", (payload: { nickname?: unknown }) => {
+  socket.on("join", (payload: { nickname?: unknown; mode?: unknown }) => {
     if (players.has(socket.id)) return;
     if (players.size >= MAX_PLAYERS) {
       socket.emit("join:error", { message: "정원이 가득 찼습니다." });
@@ -83,6 +84,7 @@ io.on("connection", (socket) => {
       id: socket.id,
       nickname,
       color: COLORS[colorCursor % COLORS.length],
+      mode: cleanMode(payload?.mode),
       x: spawn.x,
       y: 0,
       z: spawn.z,
@@ -104,6 +106,7 @@ io.on("connection", (socket) => {
     player.z = clamp(payload.z, -400, 400);
     player.ry = clamp(payload.ry, -Math.PI * 4, Math.PI * 4);
     player.walking = Boolean(payload.walking);
+    if (payload.mode === "walk" || payload.mode === "cart") player.mode = payload.mode;
     socket.to(ROOM).emit("player:move", {
       id: player.id,
       x: player.x,
@@ -111,6 +114,7 @@ io.on("connection", (socket) => {
       z: player.z,
       ry: player.ry,
       walking: player.walking,
+      mode: player.mode,
     });
   });
 

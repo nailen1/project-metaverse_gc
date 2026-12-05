@@ -14,8 +14,10 @@ What changed from the Three.js client:
 
 - The page, lobby, chat, roster, and scorecard are React.
 - The course group is still the schematic generator, mounted in a Fiber scene.
-- The local player is a Rapier ball that can push crates. The camera is a fixed angled follow shot.
-- Remote avatars interpolate network poses. The socket events are unchanged.
+- The local player is either a capsule golfer (walk, run, jump) or an arcade golf cart with bouncy wheels. Both can shove cones, buckets, and the flag. The camera is a fixed angled follow shot.
+- The lobby picks the mode. Near the clubhouse cart pad, `E` or the button gets in or out.
+- Remote players interpolate network poses and show the same mode.
+- Join and move send `mode`: `walk` or `cart`. A message without `mode` stays a walker, so the smoke client still connects.
 
 ## Run
 
@@ -37,8 +39,10 @@ On this machine, open http://127.0.0.1:5173 twice with two nicknames. The browse
 
 Phone on the same Wi-Fi (Safari or Chrome): open `http://<this-machine-lan-ip>:5173`. Vite listens on `0.0.0.0`, so the LAN address works. Example: `http://192.168.0.20:5173`.
 
-- Desktop: WASD or arrow keys, Shift to run. The camera stays on the diagonal unless you are on a touch layout.
-- Phone: left stick to move (push it to the edge to run). Drag the rest of the screen to orbit the angled camera. Two fingers can steer and look at the same time.
+- Desktop golfer: WASD or arrows, Shift to run, Space to jump
+- Desktop cart: W/S accelerate, A/D steer, Space to hop
+- `E` near the cart pad switches mode. The same button is on screen when you are close.
+- Phone: left stick to move (push it to the edge to run). Drag the rest of the screen to orbit the angled camera.
 - Chat at the bottom. A bubble stays for a few seconds.
 - Scorecard button shows the three nines.
 
