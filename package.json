@@ -1,0 +1,23 @@
+{
+  "name": "purunsol-metaverse",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Shared 3D walk of a schematic Purunsol Pocheon golf course.",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "NODE_ENV=production npm run start -w server",
+    "typecheck": "npm run typecheck -w client && npm run typecheck -w server",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
