@@ -15,7 +15,8 @@ What changed from the Three.js client:
 - The page, lobby, chat, roster, and scorecard are React.
 - The course group is still the schematic generator, mounted in a Fiber scene.
 - The local player is a Rapier ball that can push crates. The camera is a fixed angled follow shot.
-- Remote avatars interpolate network poses. The socket events are unchanged.
+- Remote avatars interpolate network poses.
+- Join sends `mode`: `walk` or `cart`. Everyone sees the same choice. A join without `mode` is a walker, so the smoke client still connects.
 
 ## Run
 

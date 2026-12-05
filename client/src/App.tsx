@@ -121,8 +121,9 @@ export function App() {
           event.preventDefault();
           const data = new FormData(event.currentTarget);
           const nickname = String(data.get("nick") ?? "");
+          const mode = data.get("mode") === "cart" ? "cart" : "walk";
           setError("");
-          net.join(nickname);
+          net.join(nickname, mode);
         }}
       >
         <div>
@@ -132,6 +133,11 @@ export function App() {
             닉네임
             <input id="nick" name="nick" maxLength={16} required autoFocus />
           </label>
+          <fieldset>
+            <legend>조종</legend>
+            <label><input type="radio" name="mode" value="walk" defaultChecked /> 걷기</label>
+            <label><input type="radio" name="mode" value="cart" /> 골프 카트</label>
+          </fieldset>
           <button type="submit">입장</button>
           <p id="join-error">{error}</p>
         </div>

@@ -1,10 +1,10 @@
 import { Html } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Physics, RigidBody, type RapierRigidBody } from "@react-three/rapier";
-import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { useEffect, useMemo, useRef, type MutableRefObject, type RefObject } from "react";
 import * as THREE from "three";
 import { CSS2DRenderer } from "three/examples/jsm/renderers/CSS2DRenderer.js";
-import type { PlayerState } from "../../../shared/protocol.ts";
+import type { PlayerMode, PlayerState } from "../../../shared/protocol.ts";
 import { pose } from "../pose.ts";
 import { createCourse, type Obstacle } from "./course.ts";
 
@@ -118,13 +118,13 @@ function LocalPlayer({
 }) {
   const body = useRef<RapierRigidBody>(null);
   const sent = useRef(0);
-  const mesh = useRef<THREE.Mesh>(null);
+  const bob = useRef<THREE.Group>(null);
 
   useFrame(() => {
     const rigid = body.current;
     if (!rigid) return;
     const wish = keys.current;
-    const speed = wish.run ? 9 : 5.5;
+    const speed = self.mode === "cart" ? (wish.run ? 12 : 8) : (wish.run ? 9 : 5.5);
     const basis = moveBasis();
     const vx = (basis.fx * wish.z + basis.rx * wish.x) * speed;
     const vz = (basis.fz * wish.z + basis.rz * wish.x) * speed;
@@ -138,7 +138,7 @@ function LocalPlayer({
     pose.z = p.z;
     pose.ry = ry;
     pose.walking = moving;
-    if (mesh.current) mesh.current.rotation.x = moving ? Math.sin(performance.now() / 140) * 0.15 : 0;
+    if (bob.current) bob.current.rotation.x = moving ? Math.sin(performance.now() / 160) * 0.08 : 0;
     const now = performance.now();
     if (now - sent.current > 100) {
       sent.current = now;
@@ -150,21 +150,14 @@ function LocalPlayer({
     <RigidBody
       ref={body}
       position={[self.x, 0.7, self.z]}
-      colliders="ball"
+      colliders={self.mode === "cart" ? "cuboid" : "ball"}
       lockRotations
       linearDamping={1.2}
       friction={1}
       restitution={0.15}
       mass={1.4}
     >
-      <mesh ref={mesh} castShadow>
-        <sphereGeometry args={[0.42, 24, 16]} />
-        <meshLambertMaterial color={self.color} />
-      </mesh>
-      <mesh position={[0, 0.55, 0]} castShadow>
-        <sphereGeometry args={[0.28, 20, 12]} />
-        <meshLambertMaterial color="#f6efe4" />
-      </mesh>
+      <Rider mode={self.mode} color={self.color} bob={bob} />
       <Html position={[0, 1.35, 0]} center sprite>
         <div className="nameplate" style={{ color: self.color }}>{self.nickname}</div>
         {bubble ? <div className="chat-bubble">{bubble}</div> : null}
@@ -191,18 +184,61 @@ function RemotePlayer({ player, bubble }: { player: PlayerState; bubble: string 
   });
   return (
     <group ref={group}>
-      <mesh castShadow>
-        <sphereGeometry args={[0.42, 24, 16]} />
-        <meshLambertMaterial color={player.color} />
-      </mesh>
-      <mesh position={[0, 0.55, 0]} castShadow>
-        <sphereGeometry args={[0.28, 20, 12]} />
-        <meshLambertMaterial color="#f6efe4" />
-      </mesh>
+      <Rider mode={player.mode} color={player.color} />
       <Html position={[0, 1.35, 0]} center sprite>
         <div className="nameplate" style={{ color: player.color }}>{player.nickname}</div>
         {bubble ? <div className="chat-bubble">{bubble}</div> : null}
       </Html>
+    </group>
+  );
+}
+
+function Rider({
+  mode,
+  color,
+  bob,
+}: {
+  mode: PlayerMode;
+  color: string;
+  bob?: RefObject<THREE.Group | null>;
+}) {
+  const wheels: Array<[number, number, number]> = [
+    [-0.38, -0.15, 0.42],
+    [0.38, -0.15, 0.42],
+    [-0.38, -0.15, -0.42],
+    [0.38, -0.15, -0.42],
+  ];
+  return (
+    <group ref={bob}>
+      {mode === "cart" ? (
+        <>
+          <mesh castShadow position={[0, 0.05, 0]}>
+            <boxGeometry args={[0.95, 0.32, 1.35]} />
+            <meshLambertMaterial color={color} />
+          </mesh>
+          <mesh castShadow position={[0, 0.32, -0.12]}>
+            <boxGeometry args={[0.72, 0.28, 0.5]} />
+            <meshLambertMaterial color="#f7f1e6" />
+          </mesh>
+          {wheels.map((position) => (
+            <mesh key={position.join(",")} castShadow position={position} rotation={[0, 0, Math.PI / 2]}>
+              <cylinderGeometry args={[0.16, 0.16, 0.1, 12]} />
+              <meshLambertMaterial color="#243028" />
+            </mesh>
+          ))}
+        </>
+      ) : (
+        <>
+          <mesh castShadow>
+            <sphereGeometry args={[0.42, 24, 16]} />
+            <meshLambertMaterial color={color} />
+          </mesh>
+          <mesh position={[0, 0.55, 0]} castShadow>
+            <sphereGeometry args={[0.28, 20, 12]} />
+            <meshLambertMaterial color="#f6efe4" />
+          </mesh>
+        </>
+      )}
     </group>
   );
 }

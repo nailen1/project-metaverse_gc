@@ -7,6 +7,7 @@ import { assertScorecard } from "../../shared/holes.ts";
 import {
   ROOM,
   cleanChat,
+  cleanMode,
   cleanNickname,
   type ChatPayload,
   type MovePayload,
@@ -66,7 +67,7 @@ if (process.env.NODE_ENV === "production") {
 }
 
 io.on("connection", (socket) => {
-  socket.on("join", (payload: { nickname?: unknown }) => {
+  socket.on("join", (payload: { nickname?: unknown; mode?: unknown }) => {
     if (players.has(socket.id)) return;
     if (players.size >= MAX_PLAYERS) {
       socket.emit("join:error", { message: "정원이 가득 찼습니다." });
@@ -83,6 +84,7 @@ io.on("connection", (socket) => {
       id: socket.id,
       nickname,
       color: COLORS[colorCursor % COLORS.length],
+      mode: cleanMode(payload?.mode),
       x: spawn.x,
       y: 0,
       z: spawn.z,

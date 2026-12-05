@@ -45,9 +45,9 @@ export class Connection {
     });
   }
 
-  join(nickname: string): void {
+  join(nickname: string, mode: "walk" | "cart" = "walk"): void {
     if (!this.socket.connected) this.socket.connect();
-    const send = () => this.socket.emit("join", { nickname });
+    const send = () => this.socket.emit("join", { nickname, mode });
     if (this.socket.connected) send();
     else this.socket.once("connect", send);
   }
